@@ -3140,12 +3140,6 @@ abstract class AppLocalizations {
   /// **'One app for your sales team, installers and customers: bill scan, roof survey, proposals, payments and PM Surya Ghar subsidy tracking. In Hindi and English.'**
   String get landingSub;
 
-  /// No description provided for @requestAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Request access'**
-  String get requestAccess;
-
   /// No description provided for @landingAccessNote.
   ///
   /// In en, this message translates to:
@@ -3361,6 +3355,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SolarKatha – Rooftop Solar CRM & PM Surya Ghar Subsidy Tracking for Installers'**
   String get landingPageTitle;
+
+  /// No description provided for @bookDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a demo'**
+  String get bookDemo;
+
+  /// No description provided for @forInstallers.
+  ///
+  /// In en, this message translates to:
+  /// **'For installers'**
+  String get forInstallers;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @notifDemoRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New demo request: {details}'**
+  String notifDemoRequest(String details);
 }
 
 class _AppLocalizationsDelegate

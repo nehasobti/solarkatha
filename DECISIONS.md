@@ -228,3 +228,16 @@ Choices made where the spec was silent or unclear. Newest at the bottom of each 
    - `index.html` carries the title, description, canonical, Open Graph and Twitter tags with a 1200×630 share image, and JSON-LD (Organization, SoftwareApplication, WebSite).
    - A static summary of the page shows while the app loads, and is removed after the first frame.
 3. **Crawling:** `robots.txt` allows everything except `/t/` (private customer links, which also send `X-Robots-Tag: noindex`). `sitemap.xml` lists the home page.
+
+## Commercial readiness
+
+1. **Permanent deletion** (`purge_lead()`, `purge-deleted-leads`) runs daily at 03:30 IST for leads deleted more than 30 days ago.
+   - Storage files go first, then the records in one transaction. A failed file deletion leaves the records, so the next run can retry.
+   - `payments.lead_id` and `proposal_id` are now nullable, because payments outlive the customer. Owners get their own read policy so revenue stays correct.
+   - Audit entries keep only a fixed list of non-personal fields. `lost_reason` is free text and is dropped.
+   - The deleted project no longer counts towards "kW sold".
+2. **Deletion time comes from the server.** Phones send `deleted_at`; a trigger replaces it with `now()`.
+3. **A deleted customer's tracking link** returns "not found" at once. Before, it kept working.
+4. **Demo requests** notify the profiles in `platform_admins`. That table has no screen or API access; add people with SQL. The notification lives in the admin's company, so for a Demo Solar Solutions member the weekly reset clears it. The request itself stays in `demo_requests`.
+5. **Static pages.** `/installers` and `/privacy` (English and Hindi) are plain HTML, so they load fast and search engines read them directly. Edit the text in `scripts/site/`, then run `node scripts/site/build.mjs`.
+6. **Fresh databases.** The demo reset calls in three older migrations are skipped when the demo company doesn't exist yet. They used to fail on an empty database.

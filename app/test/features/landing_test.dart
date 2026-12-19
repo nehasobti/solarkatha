@@ -63,7 +63,7 @@ void main() {
   ) async {
     await pumpLanding(tester, const Size(1280, 900));
     expect(find.textContaining('Sell rooftop solar faster'), findsOneWidget);
-    expect(find.text('Request access'), findsOneWidget);
+    expect(find.text('Book a demo'), findsOneWidget);
     expect(find.byKey(const Key('assistant.open')), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -90,6 +90,6 @@ void main() {
   testWidgets('landing fits a 360 dp phone', (tester) async {
     await pumpLanding(tester, const Size(360, 780));
     expect(tester.takeException(), isNull);
-    expect(find.text('Request access'), findsOneWidget);
+    expect(find.text('Book a demo'), findsOneWidget);
   });
 }

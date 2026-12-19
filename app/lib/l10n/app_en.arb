@@ -804,7 +804,6 @@
   "assistantQ2": "How much subsidy for 3 kW?",
   "assistantQ3": "How do I get access?",
   "landingSub": "One app for your sales team, installers and customers: bill scan, roof survey, proposals, payments and PM Surya Ghar subsidy tracking. In Hindi and English.",
-  "requestAccess": "Request access",
   "landingAccessNote": "Access is by invitation. Write to {email}.",
   "landingScreenshotLabel": "SolarKatha owner dashboard",
   "featuresTitle": "Everything a solar installer needs",
@@ -868,5 +867,16 @@
       }
     }
   },
-  "landingPageTitle": "SolarKatha – Rooftop Solar CRM & PM Surya Ghar Subsidy Tracking for Installers"
+  "landingPageTitle": "SolarKatha – Rooftop Solar CRM & PM Surya Ghar Subsidy Tracking for Installers",
+  "bookDemo": "Book a demo",
+  "forInstallers": "For installers",
+  "privacyPolicy": "Privacy policy",
+  "notifDemoRequest": "New demo request: {details}",
+  "@notifDemoRequest": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1669,9 +1669,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'One app for your sales team, installers and customers: bill scan, roof survey, proposals, payments and PM Surya Ghar subsidy tracking. In Hindi and English.';
 
   @override
-  String get requestAccess => 'Request access';
-
-  @override
   String landingAccessNote(String email) {
     return 'Access is by invitation. Write to $email.';
   }
@@ -1799,4 +1796,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get landingPageTitle =>
       'SolarKatha – Rooftop Solar CRM & PM Surya Ghar Subsidy Tracking for Installers';
+
+  @override
+  String get bookDemo => 'Book a demo';
+
+  @override
+  String get forInstallers => 'For installers';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String notifDemoRequest(String details) {
+    return 'New demo request: $details';
+  }
 }

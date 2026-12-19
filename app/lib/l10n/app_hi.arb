@@ -507,7 +507,6 @@
   "assistantQ2": "3 kW पर कितनी सब्सिडी?",
   "assistantQ3": "एक्सेस कैसे मिलेगा?",
   "landingSub": "आपकी सेल्स टीम, इंस्टॉलर और ग्राहकों के लिए एक ऐप: बिल स्कैन, छत सर्वे, प्रस्ताव, भुगतान और पीएम सूर्य घर सब्सिडी ट्रैकिंग। हिंदी और अंग्रेज़ी में।",
-  "requestAccess": "एक्सेस माँगें",
   "landingAccessNote": "एक्सेस केवल आमंत्रण से। {email} पर लिखें।",
   "landingScreenshotLabel": "SolarKatha मालिक डैशबोर्ड",
   "featuresTitle": "सोलर इंस्टॉलर की हर ज़रूरत",
@@ -543,5 +542,9 @@
   "contactBody": "हमें ईमेल करें, हम आपकी टीम के लॉगिन, प्रोडक्ट और कीमतें सेट कर देंगे।",
   "footerCopyright": "© {year} Tychon Software. SolarKatha.",
   "backHome": "होम",
-  "landingPageTitle": "SolarKatha – सोलर इंस्टॉलर के लिए ऐप: पीएम सूर्य घर सब्सिडी ट्रैकिंग"
+  "landingPageTitle": "SolarKatha – सोलर इंस्टॉलर के लिए ऐप: पीएम सूर्य घर सब्सिडी ट्रैकिंग",
+  "bookDemo": "डेमो बुक करें",
+  "forInstallers": "इंस्टॉलर के लिए",
+  "privacyPolicy": "गोपनीयता नीति",
+  "notifDemoRequest": "नया डेमो अनुरोध: {details}"
 }

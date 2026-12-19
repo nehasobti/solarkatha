@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/format/indian_format.dart';
 import '../../../core/l10n/l10n.dart';
@@ -42,8 +43,24 @@ String notificationText(
       ),
     ),
   ),
+  'demo_request' => l10n.notifDemoRequest(
+    [
+      for (final k in ['name', 'company', 'city', 'phone'])
+        if (n.data[k] case final String v when v.isNotEmpty) v,
+    ].join(', '),
+  ),
   _ => n.kind,
 };
+
+/// What tapping a notification does: call the person who asked for a demo, or
+/// open the project.
+VoidCallback? notificationAction(BuildContext context, AppNotification n) {
+  if (n.data['phone'] case final String phone when n.kind == 'demo_request') {
+    return () => launchUrl(Uri(scheme: 'tel', path: '+91$phone'));
+  }
+  if (n.entityId case final id?) return () => context.push(Routes.project(id));
+  return null;
+}
 
 /// App bar bell with the unread count.
 class NotificationBell extends ConsumerWidget {
@@ -100,9 +117,11 @@ class NotificationsScreen extends ConsumerWidget {
                 final n = list[i];
                 return ListTile(
                   leading: Icon(
-                    n.kind == 'stage_done'
-                        ? Icons.check_circle_outline
-                        : Icons.solar_power_outlined,
+                    switch (n.kind) {
+                      'stage_done' => Icons.check_circle_outline,
+                      'demo_request' => Icons.phone_in_talk_outlined,
+                      _ => Icons.solar_power_outlined,
+                    },
                     color: n.readAt == null
                         ? Theme.of(context).colorScheme.primary
                         : null,
@@ -116,9 +135,7 @@ class NotificationsScreen extends ConsumerWidget {
                   subtitle: n.createdAt == null
                       ? null
                       : Text(formatDay(context, n.createdAt!)),
-                  onTap: n.entityId == null
-                      ? null
-                      : () => context.push(Routes.project(n.entityId!)),
+                  onTap: notificationAction(context, n),
                 );
               },
             ),

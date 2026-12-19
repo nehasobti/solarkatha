@@ -33,7 +33,8 @@ Main features:
 
 Access:
 - Login is private: mobile number + password given by the administrator. There is no public sign-up or demo login.
-- To get access or a demo, the visitor should email info@tychonsoftware.com. Always give this exact email when someone asks about access, login, a demo, pricing or buying. Do not invent any other phone numbers, emails or prices.
+- To book a demo, the visitor can fill in the form at https://www.solarkatha.in/installers (Hindi: https://www.solarkatha.in/hi/installers) or email info@tychonsoftware.com. For access, email. Always give this exact email when someone asks about access, login, a demo, pricing or buying. Do not invent any other phone numbers, emails or prices.
+- Privacy policy: https://www.solarkatha.in/privacy. A customer deleted by an installer is permanently removed after 30 days.
 - Android app: "Download Android app" button on the login page. The web app works in any browser.
 
 Subsidy facts (PM Surya Ghar, residential, as configured by default):

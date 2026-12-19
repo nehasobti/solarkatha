@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/format/indian_format.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/site_links.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/language_switcher.dart';
@@ -165,14 +166,14 @@ class _Hero extends StatelessWidget {
           runSpacing: 12,
           children: [
             FilledButton.icon(
-              key: const Key('landing.requestAccess'),
+              key: const Key('landing.bookDemo'),
               style: FilledButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: Brand.orange,
               ),
-              onPressed: _requestAccess,
-              icon: const Icon(Icons.mail_outline),
-              label: Text(l10n.requestAccess),
+              onPressed: () => SitePage.installers.open(context),
+              icon: const Icon(Icons.event_available_outlined),
+              label: Text(l10n.bookDemo),
             ),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
@@ -707,7 +708,25 @@ class _Contact extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 24),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (page, label) in [
+              (SitePage.installers, l10n.forInstallers),
+              (SitePage.privacy, l10n.privacyPolicy),
+            ])
+              TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: fg,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
+                onPressed: () => page.open(context),
+                child: Text(label),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
         Text(
           l10n.footerCopyright('${DateTime.now().year}'),
           style: theme.textTheme.bodySmall?.copyWith(

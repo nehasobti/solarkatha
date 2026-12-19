@@ -168,15 +168,17 @@ flutter run -d chrome --web-port 3000 --dart-define-from-file=env/dev.json
 flutter run -d <android-device-id> --dart-define-from-file=env/dev.json
 ```
 
-### Demo logins (seeded company "Demo Solar Solutions", Lucknow)
+### Logins
 
-| Role | Mobile | OTP |
-| --- | --- | --- |
-| Owner | 99999 00001 | 123456 |
-| Sales rep | 99999 00002 | 123456 |
-| Installer | 99999 00003 | 123456 |
+Accounts are private. An administrator creates each one in Supabase (mobile number + password) together with a row in `team_invites`; the first sign-in claims the invite. The seeded test numbers work only in a local Supabase.
 
-The first login with each number claims the matching team invite. Any other number goes to the "Set up your company" screen.
+## Static public pages
+
+`/installers` and `/privacy` (and `/hi/...`) are built from `scripts/site/`. After editing the text:
+
+```powershell
+node scripts/site/build.mjs
+```
 
 ## Checks
 

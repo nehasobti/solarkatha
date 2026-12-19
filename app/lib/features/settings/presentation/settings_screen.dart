@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../../../core/site_links.dart';
 import '../../../data/powersync/powersync_providers.dart';
 import '../../leads/application/leads_providers.dart';
 import '../../../core/preferences/app_preferences.dart';
@@ -86,6 +87,11 @@ class SettingsScreen extends ConsumerWidget {
           header(l10n.syncSection),
           const _SyncTile(),
           const Divider(height: 32),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(l10n.privacyPolicy),
+            onTap: () => SitePage.privacy.open(context),
+          ),
           ListTile(
             key: const Key('settings.signOut'),
             leading: Icon(Icons.logout, color: theme.colorScheme.error),

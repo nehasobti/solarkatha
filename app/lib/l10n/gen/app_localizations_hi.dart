@@ -1670,9 +1670,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी सेल्स टीम, इंस्टॉलर और ग्राहकों के लिए एक ऐप: बिल स्कैन, छत सर्वे, प्रस्ताव, भुगतान और पीएम सूर्य घर सब्सिडी ट्रैकिंग। हिंदी और अंग्रेज़ी में।';
 
   @override
-  String get requestAccess => 'एक्सेस माँगें';
-
-  @override
   String landingAccessNote(String email) {
     return 'एक्सेस केवल आमंत्रण से। $email पर लिखें।';
   }
@@ -1798,4 +1795,18 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get landingPageTitle =>
       'SolarKatha – सोलर इंस्टॉलर के लिए ऐप: पीएम सूर्य घर सब्सिडी ट्रैकिंग';
+
+  @override
+  String get bookDemo => 'डेमो बुक करें';
+
+  @override
+  String get forInstallers => 'इंस्टॉलर के लिए';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String notifDemoRequest(String details) {
+    return 'नया डेमो अनुरोध: $details';
+  }
 }

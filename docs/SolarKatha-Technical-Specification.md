@@ -1,8 +1,10 @@
 # SolarKatha – Technical Specification (as built)
 
-Version 2.1 · 19 December 2026 · Replaces version 2.0 (19 December 2026) and "SuryaPro – Technical Specification" (4 October 2026)
+Version 2.2 · 19 December 2026 · Replaces version 2.1 (19 December 2026) and "SuryaPro – Technical Specification" (4 October 2026)
 
 This document describes what is built and in the code today. Anything from the original spec that was changed or not built is listed in [section 14](#14-changes-from-the-original-spec) and [section 15](#15-not-built-yet). What must be done before real customers use it is in [section 16](#16-before-going-commercial), and the launch plan is in [section 17](#17-launch-plan). The reasons behind individual choices are in [DECISIONS.md](../DECISIONS.md).
+
+**Changes in 2.2:** the three Priority 1 items are built on the branch `feature/commercial-readiness`: permanent deletion, the privacy policy, and the "For installers" page with a demo form. They are not live until that branch is deployed.
 
 **Changes in 2.1:** section 15 is now ordered by priority; section 16 is a checklist with a check for each item and a design for permanent deletion; section 17 (launch plan) is new.
 
@@ -158,6 +160,8 @@ Every signed proposal becomes a project with these stages:
 ### 3.12 Public website
 
 - Landing page with the pitch, features, contact details and Android download.
+- **For installers** (`/installers`, `/hi/installers`): how the product works, common questions, and a demo booking form. Requests are saved in `demo_requests` and sent as a notification to the platform administrators, who can tap it to call. Requests are deleted after 12 months.
+- **Privacy policy** (`/privacy`, `/hi/privacy`), linked from the landing page, login and settings.
 - **Savings calculator** using the same maths as the app, with the platform default settings.
 - **Solar news** refreshed daily at 06:00 IST from Google News in English and Hindi. Only the headline, source, date and link are stored.
 - **Ask SolarKatha**, an AI assistant that answers from a fixed fact sheet in Hindi or English. It has no access to customer data. Limits are 30 questions per hour per visitor and 1,000 per day in total.
@@ -262,7 +266,7 @@ Postgres with Row Level Security on business tables. Most records use UUID keys 
 | Delivery | `projects`, `project_stages`, `project_assignees` |
 | Catalogue and settings | `products`, `app_config`, `subsidy_rules`, `tariffs`, `loan_presets` |
 | Messaging | `notifications`, `device_tokens` |
-| Website | `news_items` |
+| Website | `news_items`, `demo_requests`, `platform_admins` |
 | Server only | `ai_usage`, `generation_cache`, `track_hits`, `assistant_hits` |
 | Audit | `activity_log` |
 
@@ -283,8 +287,10 @@ Postgres with Row Level Security on business tables. Most records use UUID keys 
 | `push` | Database trigger, shared secret | Send phone notifications |
 | `assistant` | Public, rate limited | Website AI assistant |
 | `news-refresh` | Daily schedule, shared secret | Fetch solar news |
+| `demo-request` | Public, rate limited | Save a demo booking |
+| `purge-deleted-leads` | Daily schedule, shared secret | Permanently delete old deleted leads |
 
-**Scheduled jobs:** news refresh daily at 06:00 IST, assistant log clean-up daily, and the demo company rebuilt every Monday at 03:00 IST.
+**Scheduled jobs:** news refresh daily at 06:00 IST, permanent deletion daily at 03:30 IST, clean-up of rate-limit logs and old demo requests daily, and the demo company rebuilt every Monday at 03:00 IST.
 
 > Work saved in **Demo Solar Solutions** is erased by the Monday reset. Real customers need their own company.
 
@@ -302,6 +308,7 @@ Postgres with Row Level Security on business tables. Most records use UUID keys 
 - Files are in private storage and opened through signed links.
 - The main database and files are in Mumbai. Bill photos are sent to Google Gemini for reading.
 - Consent is recorded before photos are stored.
+- A deleted customer's tracking link stops working at once, and their data is permanently deleted after 30 days.
 - Webhooks and PDF requests are verified by signature.
 - Anonymous visitors can read only news and platform default settings.
 - Leads, proposals, stages and subsidy receipts are written to an audit log.
@@ -337,8 +344,8 @@ GitHub workflows exist for CI, web deployment and APK release. The last two need
 
 ## 13. Testing
 
-- About 140 Flutter and Dart tests, and 48 Edge Function tests.
-- PDF template and signing tests, and database access tests for the foundation and leads tables.
+- About 140 Flutter and Dart tests, and 54 Edge Function tests.
+- PDF template and signing tests, and database tests for access to the foundation and leads tables and for permanent deletion.
 - CI is set up to check formatting, analysis, tests, 95% coverage of `solar_core`, and the APK build.
 - External services are never called by the automated tests.
 
@@ -360,9 +367,7 @@ GitHub workflows exist for CI, web deployment and APK release. The last two need
 
 **Priority 1: needed before the first paying installer**
 
-- Permanent deletion of customer data 30 days after a lead is deleted. Leads are only hidden today, so **this matters for DPDP compliance**. Design in [section 16](#permanent-deletion-design).
-- Privacy policy page on the website, linked from the landing page and the app login.
-- "For installers" page on the website with a demo booking form.
+- Nothing left to build. The remaining work is deployment and the setup tasks in [section 16](#16-before-going-commercial).
 
 **Priority 2: after the first 3 paying installers**
 
@@ -396,31 +401,33 @@ GitHub workflows exist for CI, web deployment and APK release. The last two need
 | 3 | Restrict the Google keys: the web key to `www.solarkatha.in`, the app key to `in.solarkatha.app` and its SHA-1, and allow the Map Tiles API on the app key | The map loads on the web and in the APK |
 | 4 | Create a separate company for real work, away from the weekly demo reset | Its data is unchanged after a Monday reset |
 | 5 | Complete Razorpay KYC and switch the Edge Function secrets to live keys | A ₹1 live payment link works and appears in the Razorpay dashboard |
-| 6 | Build permanent deletion (design below) | A lead deleted 31 days ago is gone from the database, Storage and devices |
-| 7 | Publish a privacy policy | It is linked from the landing page and the app login |
+| 6 | Deploy permanent deletion (built, design below) | A lead deleted 31 days ago is gone from the database, Storage and devices |
+| 7 | Publish the privacy policy (written; have a lawyer check it, and add the registered company name and address) | It is linked from the landing page and the app login |
 | 8 | Verify subsidy, tariff and loan figures for the first target state; add other states later | Figures match the PM Surya Ghar portal and the current DISCOM tariff order |
 | 9 | If the Esri fallback stays in use, get an ArcGIS account | Fallback tiles load with our own key |
 | 10 | Set the GitHub secrets for the web deploy and APK release workflows | The next release goes out through CI |
 
 ### Permanent deletion design
 
+- **Clock:** the 30 days count from the server's time, so a phone with a wrong date cannot cause an early deletion.
+- **Order:** files are deleted before records. If a file cannot be deleted, the records stay and the next run tries again.
 - **Trigger:** a daily `pg_cron` job calls a new Edge Function, `purge-deleted-leads`, through `pg_net`, using `CRON_SECRET`.
 - **Selection:** leads whose soft-delete time is more than 30 days old.
 - **For each lead:**
   - Delete its Storage files: bill photos, site photos, roof layout images, stage documents (all referenced from `lead_photos`) and proposal PDFs.
   - Hard-delete its child rows in `lead_photos`, `bills`, `sites`, `proposals`, `projects`, `project_stages`, `project_assignees` and related `notifications`.
-  - Keep `payments` rows for financial records, but blank the customer's name, phone and address on them.
+  - Keep `payments` rows (amount, status, dates, Razorpay IDs) for financial records. They never held a name, phone or address; their links to the customer and the payment page are removed.
   - Remove personal fields from its `activity_log` entries and keep the entries themselves.
   - Hard-delete the `leads` row.
 - **Devices:** PowerSync syncs the hard deletes, so the data is also removed from phones and browsers.
 - **Audit:** one `activity_log` row per purge, with the lead ID, time and counts deleted, and no personal data.
-- **Tests:** a database test that a lead deleted 31 days ago is purged and one deleted 29 days ago is not, and that payments keep their amounts with personal fields blank.
+- **Tests:** a database test that a lead deleted 31 days ago is purged and one deleted 29 days ago is not, and that payments keep their amounts without a link to the customer.
 
 ## 17. Launch plan
 
 1. Finish [section 16](#16-before-going-commercial) items 1 to 7.
 2. Verify the figures for one state only (item 8), the state where the first installers are.
-3. Add the "For installers" page and demo booking form.
+3. Deploy the "For installers" page and demo booking form (built).
 4. Email 20 rooftop installers from the PM Surya Ghar registered-vendor list for that state. Offer: free for 2 months, then a monthly fee per company (proposed ₹1,499).
 5. Onboard the first 3 installers personally, each in their own company, and collect feedback every week.
 6. Build Priority 2 items from [section 15](#15-not-built-yet) in the order those installers ask for them.

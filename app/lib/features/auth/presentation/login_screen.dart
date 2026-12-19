@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/site_links.dart';
 import '../../../core/widgets/brand_mark.dart';
 import '../../../core/widgets/language_switcher.dart';
 import '../../../data/repositories/auth_repository.dart';
@@ -167,6 +168,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       : Text(l10n.signInButton),
                 ),
                 if (kIsWeb) ...[const SizedBox(height: 12), const ApkButton()],
+                const SizedBox(height: 8),
+                TextButton(
+                  key: const Key('login.privacy'),
+                  onPressed: () => SitePage.privacy.open(context),
+                  child: Text(l10n.privacyPolicy),
+                ),
               ],
             ),
           ),
