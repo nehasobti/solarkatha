@@ -154,4 +154,6 @@ $$;
 
 revoke all on function private.reset_demo() from public, anon, authenticated;
 
-select private.reset_demo();
+-- Skipped on a fresh database, where the demo company is seeded later.
+select private.reset_demo() where exists (
+  select 1 from public.companies where id = '00000000-0000-4000-8000-000000000001');

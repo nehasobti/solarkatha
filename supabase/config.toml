@@ -85,3 +85,9 @@ verify_jwt = false
 
 [functions.news-refresh]
 verify_jwt = false
+
+[functions.purge-deleted-leads]
+verify_jwt = false
+
+[functions.demo-request]
+verify_jwt = false

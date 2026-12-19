@@ -61,6 +61,10 @@ export function pushText(
       ? { title: "चरण पूरा", body: `${customer}: ${name}` }
       : { title: "Stage done", body: `${customer}: ${name}` };
   }
+  if (kind === "demo_request") {
+    const body = [data.name, data.company, data.city, data.phone].filter(Boolean).join(", ");
+    return { title: hi ? "नया डेमो अनुरोध" : "New demo request", body };
+  }
   return null;
 }
 

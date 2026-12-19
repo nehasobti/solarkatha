@@ -67,6 +67,10 @@ Deno.serve(async (req) => {
   if ((count ?? 0) >= limit) return json({ error: "rate_limited" }, 429);
   await admin.from("track_hits").insert({ client_hash: hash });
   if (!proposal) return notFound();
+  // A deleted customer's link stops working at once, not after the purge.
+  const { data: lead } = await admin.from("leads").select("name")
+    .eq("id", proposal.lead_id).is("deleted_at", null).maybeSingle();
+  if (!lead) return notFound();
 
   if (body.action === "sign") {
     if (!isValidSignature(body.signature_png)) {
@@ -98,10 +102,9 @@ Deno.serve(async (req) => {
     proposal.signed_at = now;
   }
 
-  const [{ data: lead }, { data: company }, { data: project }, {
+  const [{ data: company }, { data: project }, {
     data: payment,
   }] = await Promise.all([
-    admin.from("leads").select("name").eq("id", proposal.lead_id).single(),
     admin.from("companies").select("name, phone, brand_color").eq(
       "id",
       proposal.company_id,
