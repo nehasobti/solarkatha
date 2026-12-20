@@ -1586,9 +1586,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Works offline at the site and syncs when back online';
 
   @override
-  String get downloadApk => 'Download Android app';
-
-  @override
   String get searchPlaceHint => 'Search address or place';
 
   @override

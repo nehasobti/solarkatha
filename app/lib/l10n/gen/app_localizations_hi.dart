@@ -1587,9 +1587,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get landingF6 => 'साइट पर ऑफ़लाइन काम करता है, नेटवर्क आने पर सिंक';
 
   @override
-  String get downloadApk => 'Android ऐप डाउनलोड करें';
-
-  @override
   String get searchPlaceHint => 'पता या जगह खोजें';
 
   @override

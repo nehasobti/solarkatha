@@ -697,15 +697,6 @@ class _Contact extends StatelessWidget {
               icon: const Icon(Icons.mail_outline),
               label: const Text(contactEmail),
             ),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: fg,
-                side: const BorderSide(color: fg),
-              ),
-              onPressed: () => launchUrl(Uri.base.resolve('/solarkatha.apk')),
-              icon: const Icon(Icons.android),
-              label: Text(l10n.downloadApk),
-            ),
           ],
         ),
         const SizedBox(height: 24),

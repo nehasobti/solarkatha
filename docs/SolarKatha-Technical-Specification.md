@@ -15,7 +15,7 @@ SolarKatha is an Android and web app for Indian rooftop solar installers. It run
 | | |
 | --- | --- |
 | Website | https://www.solarkatha.in |
-| Android app | https://www.solarkatha.in/solarkatha.apk (signed release, app ID `in.solarkatha.app`) |
+| Android app | Going to Google Play (app ID `in.solarkatha.app`). Not offered as a download on the website |
 | Contact | info@tychonsoftware.com |
 | Access | By invitation only; accounts are created by the administrator |
 | Languages | Hindi and English |
@@ -159,7 +159,7 @@ Every signed proposal becomes a project with these stages:
 
 ### 3.12 Public website
 
-- Landing page with the pitch, features, contact details and Android download.
+- Landing page with the pitch, features and contact details.
 - **For installers** (`/installers`, `/hi/installers`): how the product works, common questions, and a demo booking form. Requests are saved in `demo_requests` and sent as a notification to the platform administrators, who can tap it to call. Requests are deleted after 12 months.
 - **Privacy policy** (`/privacy`, `/hi/privacy`), linked from the landing page, login and settings.
 - **Savings calculator** using the same maths as the app, with the platform default settings.
@@ -241,7 +241,7 @@ flowchart LR
 | Solar data | PVGIS |
 | PDF | HTML rendered by headless Chromium on Vercel, Mumbai |
 | Payments / push | Razorpay Payment Links / Firebase Cloud Messaging |
-| Hosting | Vercel (web, APK file, PDF service) |
+| Hosting | Vercel (web, PDF service) |
 
 ### Repository
 
@@ -329,7 +329,8 @@ Postgres with Row Level Security on business tables. Most records use UUID keys 
 | Database | Supabase | `supabase db push` |
 | Edge Functions | Supabase | `supabase functions deploy` |
 | Sync rules | PowerSync Cloud | Pasted into the dashboard |
-| Web app and APK | Vercel | Built locally, then `vercel deploy --prebuilt --prod` |
+| Web app | Vercel | Built locally, then `vercel deploy --prebuilt --prod` |
+| Android app | Google Play | `flutter build appbundle --release`, uploaded in Play Console |
 | PDF service | Vercel | Separate project |
 
 `www.solarkatha.in` is the main address. The bare `.in` domain, the `.com` domain and the old `solarkatha.vercel.app` address redirect to it.
@@ -359,7 +360,7 @@ GitHub workflows exist for CI, web deployment and APK release. The last two need
 | Web app reads Supabase directly | Web also uses PowerSync, so both share one code path |
 | Google Maps widget | `flutter_map` with Google tiles and Esri fallback |
 | `stage-notify` function | Database trigger plus the `push` function |
-| APK on GitHub Releases | APK hosted on the website |
+| APK on GitHub Releases | Google Play; the website download was removed because people do not trust APK files |
 
 **Added beyond the original spec:** Google roof detection, public landing page, savings calculator, daily news, AI assistant, custom domains and SEO, analytics, app icon and visual refresh.
 

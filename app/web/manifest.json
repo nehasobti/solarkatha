@@ -1,7 +1,8 @@
 {
     "name": "SolarKatha",
     "short_name": "SolarKatha",
-    "start_url": ".",
+    "id": "/",
+    "start_url": "/login",
     "display": "standalone",
     "background_color": "#F97316",
     "theme_color": "#EA580C",

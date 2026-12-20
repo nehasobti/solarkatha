@@ -35,7 +35,7 @@ Access:
 - Login is private: mobile number + password given by the administrator. There is no public sign-up or demo login.
 - To book a demo, the visitor can fill in the form at https://www.solarkatha.in/installers (Hindi: https://www.solarkatha.in/hi/installers) or email info@tychonsoftware.com. For access, email. Always give this exact email when someone asks about access, login, a demo, pricing or buying. Do not invent any other phone numbers, emails or prices.
 - Privacy policy: https://www.solarkatha.in/privacy. A customer deleted by an installer is permanently removed after 30 days.
-- Android app: "Download Android app" button on the login page. The web app works in any browser.
+- It runs in any web browser on a phone or computer, with nothing to install. There is also an Android app for offline work on site, set up with each installer company when it joins. The website has no app download: never tell anyone to install an APK file.
 
 Subsidy facts (PM Surya Ghar, residential, as configured by default):
 - Central subsidy: Rs 30,000 per kW for the first 2 kW, Rs 18,000 for the 3rd kW, maximum Rs 78,000 (3 kW and above).

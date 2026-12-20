@@ -5,7 +5,7 @@
 | | |
 | --- | --- |
 | **Website** | https://www.solarkatha.in (landing page with savings calculator and daily solar news; Login at the top) |
-| **Android app** | https://www.solarkatha.in/solarkatha.apk (signed release APK) |
+| **Android app** | Going to Google Play; the website offers no APK download |
 | **Login** | Private: only accounts created by the administrator (mobile number + password). There is no self sign-up. |
 
 ## Screenshots
@@ -230,4 +230,4 @@ flutter build web --release --dart-define-from-file=env/dev.json
 ```
 
 - **Signing:** release APKs are signed with `app/android/app/solarkatha-release.jks`, using the passwords in `app/android/key.properties`. Both files are gitignored, so **back them up**: a new key cannot update an installed app.
-- **Hosting:** the APK is served from the web app at `/solarkatha.apk`. Copy it into `.vercel/output/static/` before running `vercel deploy --prebuilt --prod`.
+- **Google Play:** build the upload file with `flutter build appbundle --release --dart-define-from-file=env/dev.json`.

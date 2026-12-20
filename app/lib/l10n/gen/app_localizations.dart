@@ -2996,12 +2996,6 @@ abstract class AppLocalizations {
   /// **'Works offline at the site and syncs when back online'**
   String get landingF6;
 
-  /// No description provided for @downloadApk.
-  ///
-  /// In en, this message translates to:
-  /// **'Download Android app'**
-  String get downloadApk;
-
   /// No description provided for @searchPlaceHint.
   ///
   /// In en, this message translates to:

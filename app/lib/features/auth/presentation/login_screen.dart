@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
@@ -167,7 +166,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         )
                       : Text(l10n.signInButton),
                 ),
-                if (kIsWeb) ...[const SizedBox(height: 12), const ApkButton()],
                 const SizedBox(height: 8),
                 TextButton(
                   key: const Key('login.privacy'),
@@ -194,19 +192,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ),
     );
   }
-}
-
-/// Web only: the signed Android APK served next to the web app.
-class ApkButton extends StatelessWidget {
-  const ApkButton({super.key});
-
-  @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    key: const Key('login.apk'),
-    onPressed: () => launchUrl(Uri.base.resolve('/solarkatha.apk')),
-    icon: const Icon(Icons.android),
-    label: Text(context.l10n.downloadApk),
-  );
 }
 
 /// Left half of the web landing page: pitch and features.
